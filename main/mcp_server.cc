@@ -16,11 +16,9 @@
 #include <string_view>
 
 #include "application.h"
-#include "board.h"
 
-#define TAG "MCP"
+void RegisterVehicleMcpTools(McpServer& mcp_server);
 
-McpServer::McpServer() {}
 
 McpServer::~McpServer() = default;
 
