@@ -1,5 +1,7 @@
 # Define source files
 set(SOURCES "audio/audio_codec.cc"
+"vehicle_mcp_tools.cc"
+
             "audio/audio_debugger.cc"
             "audio/audio_service.cc"
             "audio/demuxer/ogg_demuxer.cc"
