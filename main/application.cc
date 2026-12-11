@@ -4,8 +4,7 @@
 #include "audio_codec.h"
 #include "board.h"
 #include "cjson_utils.h"
-#include "display.h"
-#include "mcp_server.h"
+#include "display.h
 #include "mqtt_protocol.h"
 #include "settings.h"
 #include "system_info.h"
@@ -117,9 +116,9 @@ void Application::Initialize() {
 
     // Add MCP common tools (only once during initialization)
     auto& mcp_server = McpServer::GetInstance();
-    mcp_server.AddCommonTools();
+    mcp_server.AddCommonTools
     mcp_server.AddUserOnlyTools();
-    // Registration is complete here, so this is the only place the whole inventory exists.
+RegisterVehicleMcpTools(mcp_server);
     // It is logged because a server that accepts a bounded number of tools drops the rest
     // quietly: the only sign on this device was an alert at boot and a sad face, which is
     // easy to see and hard to connect to a tool list.
