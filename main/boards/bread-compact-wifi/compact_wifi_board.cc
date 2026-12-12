@@ -149,7 +149,76 @@ private:
 
     // 物联网初始化，逐步迁移到 MCP 协议
     void InitializeTools() {
-        static LampController lamp(LAMP_GPIO);
+    static LampController lamp(LAMP_GPIO);
+
+    auto& mcp_server = McpServer::GetInstance();
+
+    gpio_config_t relay_config = {};
+    relay_config.pin_bit_mask =
+        (1ULL << RELAY1_GPIO) |
+        (1ULL << RELAY2_GPIO) |
+        (1ULL << RELAY3_GPIO) |
+        (1ULL << RELAY4_GPIO);
+    relay_config.mode = GPIO_MODE_OUTPUT;
+    relay_config.pull_up_en = GPIO_PULLUP_DISABLE;
+    relay_config.pull_down_en = GPIO_PULLDOWN_DISABLE;
+    relay_config.intr_type = GPIO_INTR_DISABLE;
+
+    ESP_ERROR_CHECK(gpio_config(&relay_config));
+
+    gpio_set_level(RELAY1_GPIO, 1);
+    gpio_set_level(RELAY2_GPIO, 1);
+    gpio_set_level(RELAY3_GPIO, 1);
+    gpio_set_level(RELAY4_GPIO, 1);
+
+    mcp_server.AddTool("self.relay1.on", "Turn relay 1 ON",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY1_GPIO, 0);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay1.off", "Turn relay 1 OFF",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY1_GPIO, 1);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay2.on", "Turn relay 2 ON",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY2_GPIO, 0);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay2.off", "Turn relay 2 OFF",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY2_GPIO, 1);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay3.on", "Turn relay 3 ON",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY3_GPIO, 0);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay3.off", "Turn relay 3 OFF",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY3_GPIO, 1);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay4.on", "Turn relay 4 ON",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY4_GPIO, 0);
+            return true;
+        });
+
+    mcp_server.AddTool("self.relay4.off", "Turn relay 4 OFF",
+        PropertyList(), [](const PropertyList&) -> ReturnValue {
+            gpio_set_level(RELAY4_GPIO, 1);
+            return true;
+        });
+}
     }
 
 public:
