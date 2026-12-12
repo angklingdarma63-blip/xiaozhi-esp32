@@ -55,5 +55,8 @@
 
 // A MCP Test: Control a lamp
 #define LAMP_GPIO GPIO_NUM_18
-
+#define RELAY1_GPIO GPIO_NUM_17
+#define RELAY2_GPIO GPIO_NUM_21
+#define RELAY3_GPIO GPIO_NUM_38
+#define RELAY4_GPIO GPIO_NUM_8
 #endif // _BOARD_CONFIG_H_
