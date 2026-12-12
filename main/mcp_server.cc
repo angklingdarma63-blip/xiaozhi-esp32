@@ -19,6 +19,7 @@
 #include "board.h"
 void RegisterVehicleMcpTools(McpServer& mcp_server);
 
+McpServer::McpServer() {}
 
 McpServer::~McpServer() = default;
 
