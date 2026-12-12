@@ -16,7 +16,7 @@
 #include <string_view>
 
 #include "application.h"
-
+#include "board.h"
 void RegisterVehicleMcpTools(McpServer& mcp_server);
 
 
