@@ -17,6 +17,7 @@
 
 #include "application.h"
 #include "board.h"
+#define TAG "McpServer"
 void RegisterVehicleMcpTools(McpServer& mcp_server);
 
 McpServer::McpServer() {}
