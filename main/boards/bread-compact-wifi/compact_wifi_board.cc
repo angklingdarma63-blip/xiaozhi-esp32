@@ -218,7 +218,7 @@ private:
             gpio_set_level(RELAY4_GPIO, 1);
             return true;
         });
-}
+
     }
 
 public:
