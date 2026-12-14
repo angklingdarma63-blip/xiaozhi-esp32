@@ -141,7 +141,7 @@ bool Assets::LoadSrmodelsFromIndex(Assets* assets, cJSON* root) {
 uint32_t Assets::LvglStrategy::CalculateChecksum(const char* data, uint32_t length) {
     uint32_t checksum = 0;
     for (uint32_t i = 0; i < length; i++) {
-        checksum += data[i];
+        checksum += static_cast<uint8_t>(data[i]);
     }
     return checksum & 0xFFFF;
 }
